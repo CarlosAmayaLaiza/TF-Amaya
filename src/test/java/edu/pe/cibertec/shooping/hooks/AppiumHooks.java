@@ -24,22 +24,17 @@ public class AppiumHooks {
         UiAutomator2Options options = new UiAutomator2Options()
                 .setPlatformName("Android")
                 .setAutomationName("UiAutomator2")
-
-                // 👇 CAMBIO CLAVE
-                .setDeviceName("Android Device")
-                .setUdid("R3CT302G4BX")
-
+                .setDeviceName("SM-A528B")
+                .setUdid("R5CT216F2SA")
                 .setAppPackage("edu.pe.cibertec.shooping_cart_appium_demo")
-                .setAppActivity("edu.pe.cibertec.shooping_cart_appium_demo.MainActivity")
-
+                .setAppActivity(".MainActivity")
                 .setNoReset(false)
                 .setNewCommandTimeout(Duration.ofSeconds(120));
 
         driver = new AndroidDriver(
-                new URL("http://127.0.0.1:4723"),
-                options);
-
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+                new URL(APPIUM_SERVER_URL),
+                options
+        );
 
         OnStage.setTheStage(Cast.whereEveryoneCan(actor -> actor.whoCan(
                 BrowseTheWeb.with(driver)

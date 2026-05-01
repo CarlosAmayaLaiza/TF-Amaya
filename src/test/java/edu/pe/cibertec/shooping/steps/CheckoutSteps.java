@@ -34,6 +34,11 @@ public class CheckoutSteps {
         ShippingPage page = new ShippingPage(AppiumHooks.getDriver());
         page.ingresarDireccion("Av. Las Flores 123");
     }
+    @And("confirma la compra")
+    public void confirmaLaCompra() {
+        CheckoutPage page = new CheckoutPage(AppiumHooks.getDriver());
+        page.confirmarCompra();
+    }
 
     @Then("deberia ver el mensaje de compra exitosa")
     public void verificaCompraExitosa() {

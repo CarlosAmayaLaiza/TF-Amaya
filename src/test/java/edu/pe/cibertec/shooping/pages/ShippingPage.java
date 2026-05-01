@@ -12,7 +12,7 @@ public class ShippingPage {
 
 
     private By successMsg = By.xpath(
-            "//*[contains(@text,'Pedido Confirmado') or contains(@text,'Gracias por tu compra') or contains(@text,'ORD-')]"
+            "//*[contains(@text,'Pedido Confirmado') or contains(@text,'Gracias por tu compra') or contains(@text,'ORD-2026')]"
     );
 
 
@@ -60,7 +60,7 @@ public class ShippingPage {
     }
 
     public boolean compraExitosa() {
-        try { Thread.sleep(1000); } catch(Exception e) {}
+        try { Thread.sleep(3000); } catch(Exception e) {}
         return driver.findElements(successMsg).size() > 0;
     }
 
